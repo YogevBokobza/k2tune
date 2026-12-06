@@ -1,5 +1,7 @@
 # Diagnostic Puck
 
+[עברית](README.he.md)
+
 One small print (62 × 50 mm, 24 mm tall at the spire, < 10 g even at 100% infill) whose features each point at one or two settings.
 Regenerate with `uv run puck/make_puck.py` (writes `puck.stl`).
 

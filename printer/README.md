@@ -1,5 +1,7 @@
 # Printer-side add-ons (optional)
 
+[עברית](README.he.md)
+
 Klipper macros used on the reference printer. Read each file before installing it: they run on your printer.
 
 | File | What it does | Install |

@@ -1,5 +1,7 @@
 # Test models
 
+[עברית](README.he.md)
+
 Prefer the slicer's own Calibration menu (`docs/calibration-guide.md`). These are for tests it does not have, or as a fallback.
 
 | Model | Generator | Use |

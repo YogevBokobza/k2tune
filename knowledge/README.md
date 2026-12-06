@@ -1,5 +1,7 @@
 # Knowledge base
 
+[עברית](README.he.md)
+
 What the agent reads before diagnosing a print (`read_knowledge` tool, or the files directly). "Unverified" marks gaps to confirm on a real printer. "Reference printer" marks a value measured on the K2 Plus this project was built on; your printer may differ.
 
 | File | Use it to |
