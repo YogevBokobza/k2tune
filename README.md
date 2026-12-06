@@ -6,7 +6,9 @@
 
 > **Tested on a Creality K2 Plus Combo** (firmware 1.1.5.5, Creality Print 7.3). The K2 and K2 Pro run the same firmware family and should work, but have not been tested. Reports are welcome.
 
-![The diagnostic Puck](puck/preview.png)
+| The Puck, printed (Creat3D PLA+ on the reference printer) | The model |
+|---|---|
+| ![The Puck printed in PLA+](puck/photo.jpg) | ![The Puck model](puck/preview.png) |
 
 ## What it does
 

@@ -3,6 +3,8 @@
 One small print (62 × 50 mm, 24 mm tall at the spire, < 10 g even at 100% infill) whose features each point at one or two settings.
 Regenerate with `uv run puck/make_puck.py` (writes `puck.stl`).
 
+![The Puck printed in Creat3D PLA+](photo.jpg)
+
 Budget: about 10 g and 20 minutes.
 
 ## How to print it

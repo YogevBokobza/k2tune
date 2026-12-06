@@ -6,6 +6,8 @@
 
 [English](README.md)
 
+![ה-Puck מודפס](puck/photo.jpg)
+
 > **נבדק על Creality K2 Plus Combo** (קושחה 1.1.5.5, ‏Creality Print 7.3). ה-K2 וה-K2 Pro רצים על אותה משפחת קושחה וסביר שיעבדו, אבל לא נבדקו. נשמח לדיווחים.
 
 ## מה הוא עושה
