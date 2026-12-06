@@ -1,5 +1,7 @@
 # Calibrating a K2 step by step
 
+[עברית](calibration-guide.he.md)
+
 This is the order the reference printer was tuned in (`docs/reference-printer.md`). Each step lists when to do it, what to run, how to read the result and which setting it changes. Do the printer-level steps once, and again after maintenance or a hardware change. Do the filament steps once per filament brand.
 
 You can follow it by hand, or ask the agent: "walk me through step 4". It will give you the exact values for your printer and log the result.

@@ -176,9 +176,9 @@ def setup_printer(url: str | None = None, model: str | None = None, firmware: st
 @tool(READ)
 def read_knowledge(topic: str) -> str:
     """Tuning knowledge shipped with k2tune. topic: README | defects | maintenance | calibration | materials."""
-    path = KNOWLEDGE / f"{topic.removesuffix('.md')}.md"
+    path = KNOWLEDGE / f"{topic.removesuffix('.md')}.md"  # English; the .he.md translations are for people
     if path.resolve().parent != KNOWLEDGE.resolve() or not path.exists():
-        raise ToolError(f"unknown topic {topic!r}; try " + ", ".join(sorted(p.stem for p in KNOWLEDGE.glob("*.md"))))
+        raise ToolError(f"unknown topic {topic!r}; try " + ", ".join(sorted(p.stem for p in KNOWLEDGE.glob("*.md") if not p.stem.endswith(".he"))))
     return path.read_text(encoding="utf-8")
 
 

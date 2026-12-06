@@ -47,7 +47,7 @@ uv run k2tune drift     # בדיקה ראשונה מול המדפסת
 
 ## הכיול
 
-המדריך המלא נמצא ב-[`docs/calibration-guide.md`](docs/calibration-guide.md) (באנגלית), לפי הסדר שבו כיילנו את מדפסת הייחוס:
+המדריך המלא נמצא ב-[`docs/calibration-guide.he.md`](docs/calibration-guide.he.md), לפי הסדר שבו כיילנו את מדפסת הייחוס:
 
 | המדפסת (פעם אחת) | כל פילמנט |
 |---|---|
