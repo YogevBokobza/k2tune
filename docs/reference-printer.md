@@ -1,5 +1,7 @@
 # The reference printer
 
+[עברית](reference-printer.he.md)
+
 k2tune was built and tested on one Creality K2 Plus Combo, tuned with it from October to December 2026 over about 210 logged experiments. These are the values it ended up with and why. Use them as starting points and as a sense of scale; measure your own.
 
 ## Hardware
