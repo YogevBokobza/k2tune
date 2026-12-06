@@ -1,0 +1,163 @@
+# Catalog of printer upgrades and printer-side add-ons k2tune knows about.
+#
+# In your printer.toml, list the ids you have under `upgrades = [...]`. For each one, `k2tune drift` and
+# the printer_status tool check the [[<id>.expect]] entries against the live Klipper config, and the agent
+# reads its notes before diagnosing a print.
+#
+# Expect entries: section, key, exactly one operator, why.
+#   eq | le | ge | contains   compare the value of [section] key
+#   present = true            the section exists (key not needed)
+# Section and key names are lowercase, as Klipper's configfile.settings reports them.
+# advice = true marks a recommendation, not a requirement: it prints WARN and does not fail the check.
+#
+# Add your own upgrade by opening a pull request, or put extra [[expect]] entries in your own printer.toml.
+
+# --- Extruders ---------------------------------------------------------------------------------------
+
+[dxc2]
+name = "Phaetus DXC2 extruder"
+category = "extruder"
+notes = """
+- Firmware updates reset the two retract edits below. Run `k2tune drift` after every update.
+- The chain riser must be installed, or the extruder rocks and misfeeds.
+- The filament sensor uses the supplied M2 screws. Longer screws cause false runouts.
+- The cutter lever is shorter. If CFS cuts fail, tune `check_cut_pos_x_max` (users moved -5.5 to -4.0) and run `CALIBRATE_CUT_POS`.
+- Measure `rotation_distance` after install (docs/calibration-guide.md, step 3) and put it under [measured] in printer.toml. The stock 6.9 over-extruded by about 3.6% on the reference printer (measured 7.15).
+"""
+
+[[dxc2.expect]]
+section = "gcode_macro quit_material_retrude_material"
+key = "gcode"
+contains = "G0 E-40 F"
+why = "The DXC2 is taller and must retract 40 mm on unload (Phaetus install guide). Firmware updates reset this."
+
+[[dxc2.expect]]
+section = "box"
+key = "tn_retrude"
+le = -20
+why = "The DXC2 needs a CFS retract of -20 to -25 (stock -10). Firmware updates reset this; symptom: failed CFS colour changes."
+
+[[dxc2.expect]]
+section = "box"
+key = "tn_retrude"
+ge = -25
+why = "The DXC2 CFS retract range is -20 to -25. More than that is a typo or over-retraction."
+
+# --- Hotends -----------------------------------------------------------------------------------------
+
+[flowtech]
+name = "Micro-Swiss FlowTech hotend (M3111)"
+category = "hotend"
+notes = """
+- After install: PID, Z offset, PA, flow and retraction all need recalibrating. Users report slightly more stringing than stock.
+- Nozzle and heat break are one sealed unit: there is no heat-break paste to service.
+- Change nozzles cold with a 7 mm wrench at 15 in-lb. Do not over-tighten.
+- Nozzles are rated to 300 C. Keep nozzle temperatures at or below that.
+- After a nozzle swap, recheck Z offset, PA and flow.
+- Tuck the cables in the heatsink slot so they do not touch the fan shroud.
+- Melt capacity: Micro-Swiss measured 34 mm3/s of PLA at 220 C on the 0.4 CHT nozzle. The reference printer measured 33-37 depending on the filament. Start MVS at about 28 and run the MVS test.
+- Installation manual: docs/vendor/m3111.pdf (Micro-Swiss).
+"""
+
+[[flowtech.expect]]
+section = "extruder"
+key = "max_temp"
+le = 310
+advice = true
+why = "FlowTech nozzles are rated to 300 C, but this is only Klipper's safety cutoff. Lowering it to 310 in printer.cfg stops a runaway nozzle earlier."
+
+# --- Beds and plates ---------------------------------------------------------------------------------
+
+[r3men_bed]
+name = "R3men graphite bed (1000 W)"
+category = "bed"
+notes = """
+- Needs its own `[thermistor R3men_bed]` table and PID control. `k2tune drift` checks both.
+- Bed limit is 130 C (r3men.com).
+- The bed carriage must be level: run the knob procedure (docs/calibration-guide.md, step 4). Graphite follows a tilted carriage: 0.15 degrees of tilt is about 1.3 mm of mesh tilt.
+- Do not over-tighten the bed knobs.
+- Expected mesh range 0.1-0.3 mm. More points to the carriage or the magnets, not the slicer.
+- A 2-3 minute soak after the bed reaches temperature is enough; it heats evenly.
+- Axis twist compensation on X and Y is recommended by R3men.
+"""
+
+[[r3men_bed.expect]]
+section = "heater_bed"
+key = "sensor_type"
+eq = "R3men_bed"
+why = "The R3men bed needs its own thermistor table; otherwise the bed temperature reads wrong."
+
+[[r3men_bed.expect]]
+section = "heater_bed"
+key = "control"
+eq = "pid"
+why = "The R3men bed (1000 W) needs PID control. Tune it with the BEDPID macro or PID_CALIBRATE HEATER=heater_bed TARGET=100."
+
+[[r3men_bed.expect]]
+section = "heater_bed"
+key = "max_temp"
+le = 135
+why = "The R3men bed is rated to 130 C (r3men.com); 135 leaves a small margin."
+
+[glacier_plate]
+name = "BIQU CryoGrip Pro Glacier plate"
+category = "plate"
+notes = """
+- Clean with IPA or soapy water. Finger oils ruin adhesion. No glue needed.
+- Let it cool fully before flexing. Scrapers scratch the coating, which is softer than textured PEI. Light scratches do not hurt adhesion.
+- Avoid silk PLA: it leaves marks.
+- PLA 50-55 C, PETG 65-70 C. If a part sticks too hard, lower the bed temperature next time.
+- First layer: on this plate, ridged first-layer lines turned out to mean the nozzle was too LOW, not too high.
+"""
+
+# --- Community configs and printer-side add-ons (files in this repo's printer/ folder) ----------------
+
+[k2_improvements]
+name = "Community k2-improvements config"
+category = "config"
+notes = """
+- Installs `custom/*.cfg` with axis twist compensation, heat soak and Spoolman support.
+- Check which of its macros are really active: on the reference printer its start_print.cfg and m191.cfg includes were commented out, so Creality's stock START_PRINT ran.
+"""
+
+[start_print_v2]
+name = "START_PRINT_V2 macro (printer/start_print_v2.cfg)"
+category = "macro"
+notes = """
+- Stock order plus Z_TILT_ADJUST before the final clean and G28 Z, M221 S100, and defaults for missing parameters.
+- Install: copy to config/custom/, add [include start_print_v2.cfg] to custom/main.cfg, FIRMWARE_RESTART. Then call START_PRINT_V2 instead of START_PRINT in the slicer start G-code.
+- A firmware update can drop the include. Without the macro a print logs "Unknown command" and starts unhomed.
+"""
+
+[[start_print_v2.expect]]
+section = "gcode_macro start_print_v2"
+present = true
+why = "The slicer start G-code calls START_PRINT_V2. Copy printer/start_print_v2.cfg to config/custom/ and include it from custom/main.cfg."
+
+[purge_check]
+name = "Purge-line check macros (printer/purge_check.cfg)"
+category = "macro"
+notes = """
+- Probes the purge spot with the strain gauge at 140 C. A leftover purge line is measured and the new line is printed on top of it; above the limit (MAX=3 mm) the print stops.
+- Install steps are at the top of printer/purge_check.cfg. The slicer start G-code changes are built by printer/build_start_gcode.py.
+- Only measured with PLA purge lines. Check the first PETG or TPU line with PURGE_CHECK TEST=1.
+"""
+
+[[purge_check.expect]]
+section = "gcode_macro purge_check"
+present = true
+why = "The slicer start G-code calls PURGE_CHECK. Copy printer/purge_check.cfg to config/custom/ and include it from custom/main.cfg."
+
+[skew_correction]
+name = "Klipper skew correction (SET_SKEW in the slicer G-code)"
+category = "config"
+notes = """
+- Measure skew with a CaliFlower or YACS print (docs/calibration-guide.md, step 6).
+- Apply it from the slicer machine preset: SET_SKEW CLEAR=1 first in the start, filament-change and end G-code, SET_SKEW XY=<AC>,<BD>,<AD> last in the start and filament-change G-code. Clearing it around the filament change keeps the CFS cut position where it was calibrated.
+- Needs a [skew_correction] section at the end of config/custom/main.cfg.
+"""
+
+[[skew_correction.expect]]
+section = "skew_correction"
+present = true
+why = "The slicer G-code sends SET_SKEW. Add a [skew_correction] section to config/custom/main.cfg."

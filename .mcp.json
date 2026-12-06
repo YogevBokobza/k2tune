@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "k2tune": {
+      "command": "uv",
+      "args": ["run", "k2tune-mcp"]
+    }
+  }
+}

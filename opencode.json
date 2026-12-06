@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "k2tune": {
+      "type": "local",
+      "command": ["uv", "run", "k2tune-mcp"],
+      "enabled": true
+    }
+  }
+}

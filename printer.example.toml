@@ -1,0 +1,24 @@
+# Example k2tune printer profile. `k2tune init` writes your own copy into your data folder
+# (`k2tune where` shows the folder); you do not need to copy this file by hand.
+
+url = "http://192.168.1.50:7125"   # Moonraker on the printer (root access enabled)
+model = "K2 Plus"                  # K2 Plus | K2 Pro | K2
+firmware = "1.1.5.5"               # as shown on the printer screen; Moonraker does not report it
+cfs = true
+
+# Ids from k2tune/upgrades.toml (`k2tune upgrades` lists them). Leave empty for a stock printer.
+upgrades = ["dxc2", "flowtech", "r3men_bed", "glacier_plate", "start_print_v2", "purge_check", "skew_correction"]
+
+[measured]
+rotation_distance = 7.15           # extruder, measured with a 100 mm extrusion test; checked by `k2tune drift`
+
+[hardware]                         # free-form facts the agent sees; anything that helps diagnosis
+dryer = "Creality SpacePi X4"
+feet = "anti-vibration feet"
+
+# Your own drift checks, same format as in upgrades.toml.
+[[expect]]
+section = "printer"
+key = "square_corner_velocity"
+le = 10
+why = "Example: keep SCV at or below 10."

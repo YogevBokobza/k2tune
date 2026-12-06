@@ -1,0 +1,86 @@
+solid band_block
+  facet normal 0 0 0
+    outer loop
+      vertex 0 0 0
+      vertex 0 30.0 0
+      vertex 30.0 0 0
+    endloop
+  endfacet
+  facet normal 0 0 0
+    outer loop
+      vertex 30.0 0 0
+      vertex 0 30.0 0
+      vertex 30.0 30.0 0
+    endloop
+  endfacet
+  facet normal 0 0 0
+    outer loop
+      vertex 0 0 4.5
+      vertex 30.0 0 4.5
+      vertex 0 30.0 4.5
+    endloop
+  endfacet
+  facet normal 0 0 0
+    outer loop
+      vertex 30.0 0 4.5
+      vertex 30.0 30.0 4.5
+      vertex 0 30.0 4.5
+    endloop
+  endfacet
+  facet normal 0 0 0
+    outer loop
+      vertex 0 0 0
+      vertex 30.0 0 0
+      vertex 0 0 4.5
+    endloop
+  endfacet
+  facet normal 0 0 0
+    outer loop
+      vertex 30.0 0 0
+      vertex 30.0 0 4.5
+      vertex 0 0 4.5
+    endloop
+  endfacet
+  facet normal 0 0 0
+    outer loop
+      vertex 0 30.0 0
+      vertex 0 30.0 4.5
+      vertex 30.0 30.0 0
+    endloop
+  endfacet
+  facet normal 0 0 0
+    outer loop
+      vertex 30.0 30.0 0
+      vertex 0 30.0 4.5
+      vertex 30.0 30.0 4.5
+    endloop
+  endfacet
+  facet normal 0 0 0
+    outer loop
+      vertex 0 0 0
+      vertex 0 0 4.5
+      vertex 0 30.0 0
+    endloop
+  endfacet
+  facet normal 0 0 0
+    outer loop
+      vertex 0 30.0 0
+      vertex 0 0 4.5
+      vertex 0 30.0 4.5
+    endloop
+  endfacet
+  facet normal 0 0 0
+    outer loop
+      vertex 30.0 0 0
+      vertex 30.0 30.0 0
+      vertex 30.0 0 4.5
+    endloop
+  endfacet
+  facet normal 0 0 0
+    outer loop
+      vertex 30.0 30.0 0
+      vertex 30.0 30.0 4.5
+      vertex 30.0 0 4.5
+    endloop
+  endfacet
+endsolid band_block

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "k2tune"
+version = "0.1.0"
+description = "AI-assisted print tuning for Creality K2-series printers (tested on the K2 Plus)"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "MIT"
+dependencies = [
+    "mcp>=2.3,<3",
+]
+
+[project.scripts]
+k2tune = "k2tune.__main__:main"
+k2tune-mcp = "k2tune.mcp_server:main"
+
+[tool.setuptools]
+packages = ["k2tune"]
+
+[tool.setuptools.package-data]
+k2tune = ["upgrades.toml"]
