@@ -46,4 +46,4 @@ Budget: about 10 g and 20 minutes.
 
 Printed more than ten times on the reference printer (K2 Plus) while tuning eSUN PLA+ and Creat3D PLA+. It found the PA, hole-compensation, top-surface and stringing problems listed in `docs/reference-printer.md`. Add your own results in a pull request.
 
-Other models here: `band_box.stl` (12 mm box for shade bands; gyroid vs rectilinear infill, the 8 mm Z band) and `seam_cylinder.stl` (20 mm, seam and Z bands).
+Other models here: `band_box.stl` (60 × 60 mm box, 12 mm tall, for shade bands; gyroid vs rectilinear infill, the 8 mm Z band) and `seam_cylinder.stl` (30 mm across, 20 mm tall; seam and Z bands).

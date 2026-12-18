@@ -24,7 +24,7 @@ k2tune was built and tested on one Creality K2 Plus Combo, tuned with it from Oc
 | Extruder rotation distance | 6.9 -> **7.15** | 100 mm extrusion test. Stock over-extruded by about 3.6% with the DXC2. |
 | Belts | 140 N -> **35 N** | Released mechanically, then `BELT_TENSION_v2 TENSION=35` and fine-tuned in `k2tune belt`. The toolhead moved much more smoothly by hand. The resonances moved only about 2 Hz, so tension is not an input-shaping lever. |
 | Bed mesh | 0.176 -> **0.127 mm** | Knob procedure (`knowledge/calibration.md` step 5): one `Z_TILT_ADJUST`, three `SCREWS_TILT_CALCULATE` rounds, `G29` to persist. What remains is a slight bow, not a tilt. |
-| Input shaper | X **ei 42.2 Hz**, Y **mzv 40.2 Hz** | X has a 35 Hz shoulder next to the 48 Hz main peak in all 49 saved runs since 2025, whatever the base, feet or top load. It forces ei and caps smoothing at about 3000 mm/s2. An A-B-A tower with ei 48 on X showed no visible gain at 3000 mm/s2. |
+| Input shaper | X **ei 42.2 Hz**, Y **mzv 40.2 Hz** | X has a 35 Hz shoulder next to the 48 Hz main peak in all 49 saved runs since 2025, whatever the base, feet or top load. It forces ei, whose smoothing caps acceleration at about 3000 mm/s2. An A-B-A tower with ei 48 on X showed no visible gain at 3000 mm/s2. |
 | Skew | 0.061 -> **0.0096 degrees** | CaliFlower Mk2 before and after `SET_SKEW` in the slicer G-code. Sizes stayed within 0.04%, so no size correction. |
 | Z offset (slicer machine preset) | **+0.04** for PLA, **+0.03** for PETG on Glacier | Ridged first-layer lines on Glacier meant the nozzle was too low. 0.01 over-squished PETG; 0.03 printed clean. |
 
@@ -42,7 +42,7 @@ k2tune was built and tested on one Creality K2 Plus Combo, tuned with it from Oc
 | `elefant_foot_compensation_layers` | 1 -> **3** | Opened the bed-side end of holes. |
 | `xy_hole_compensation` | 0 -> **0.12** | A 5 mm drill and a 6 mm Allen key slide into the Puck's holes. |
 
-Two variants: **Fast Tuned** (inner walls 300 mm/s, sparse infill 300, travel 800, accelerations 10000; outer wall and top surface unchanged; 19:48 instead of 23:20 on the band box) and **HQ Tuned ZAA** (Z anti-aliasing for domes and gentle slopes; it cannot run with the scarf seam).
+Two variants: **Fast Tuned** (inner walls 300 mm/s, sparse infill 300, travel 800, accelerations 10000; outer wall and top surface unchanged; 19:48 instead of 23:20 on the band box, `puck/band_box.stl`) and **HQ Tuned ZAA** (Z anti-aliasing for domes and gentle slopes; it cannot run with the scarf seam).
 
 ## Filaments
 

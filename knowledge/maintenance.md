@@ -4,7 +4,7 @@
 
 | Item | Interval | If skipped |
 |---|---|---|
-| Input shaping + belt tension (`INPUTSHAPER`, `BELT_TENSION`) | 500 h shaper, 1000 h belts | Ringing, VFA, shifted cutter position (belts loosening shifts the cut position — Creality wiki) |
+| Input shaping + belt tension (`INPUTSHAPER`, `BELT_TENSION`) | 500 h shaper, 1000 h belts | Ringing, VFA, shifted cutter position (belts loosening shifts the cut position, per the Creality wiki) |
 | Lubricate X rail, Y/Z rods, Z lead screws | 500 h (Creality: every 3 months; every ~5 days with heavy ABS/ASA) | VFA, banding, Z wobble |
 | Clean chamber and nozzle cameras | 500 h | AI detection and auto PA/flow unreliable (inference) |
 | Clean fans, wiper strip, air filter | 500 h | Curling, overheating, heat creep, dirty nozzle |

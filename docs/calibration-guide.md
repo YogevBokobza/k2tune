@@ -27,7 +27,7 @@ The stock `BELT_TENSION` tightens to 140 N and can never loosen. The reference p
   Repeat until it extrudes 100 mm. Save the value in `printer.cfg`, then `k2tune init --rotation-distance <value>` so the drift check catches a firmware reset.
 
 ### 4. Bed level with the knobs
-Tilting the gantry only fixes left-right tilt. The four knobs under the bed fix front-back tilt and twist.
+The two Z screws (`Z_TILT_ADJUST`) only fix left-right tilt. The four knobs under the bed fix front-back tilt and twist.
 
 1. Plate on, bed at printing temperature, nozzle at 140 C, lid closed. Wait 2-3 minutes (a graphite bed) or about 10 (stock).
 2. `G28`, then `BED_MESH_CLEAR`.
@@ -65,7 +65,7 @@ Dry the filament first if it has been open for a while. Wet filament strings and
 
 | # | Test (menu item) | Dialog values | How to read it | Change |
 |---|---|---|---|---|
-| 8 | Temperature | 230 -> 200, step 5 (PLA) | Pick the coolest block with clean bridges and overhangs; snap the tower to check bonding at the joint | `nozzle_temperature` |
+| 8 | Temperature | 230 -> 200, step 5 (PLA) | Pick the coolest block with clean bridges and overhangs; snap the tower to check layer bonding | `nozzle_temperature` |
 | 9 | Max flowrate | start 20, end 45, step 0.5 | Measure with calipers the height where the walls first turn irregular. Flow there = 20 + height x 0.5. Use 80% of it | `filament_max_volumetric_speed` |
 | 10 | PA Calibration | DDE, PA Pattern, 0 -> 0.08, step 0.005 | The sharpest corners with no bulge and no split lines. Then a fine pass around it (step 0.002) | `pressure_advance` |
 | 11 | Flow rate, Pass 1 | blocks -20% to +20% | The smoothest top surface | `filament_flow_ratio` |

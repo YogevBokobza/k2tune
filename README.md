@@ -1,10 +1,10 @@
 # k2tune
 
-**AI-assisted print tuning for Creality K2-series printers.** You show the agent a print you don't like. It reads your printer, rules out config and maintenance causes first, and proposes the one slicer change most likely to fix the print. Nothing is written until you approve it.
+**AI-assisted print tuning for Creality K2-series printers.** You show the agent a print you don't like. It reads your printer, rules out config and maintenance causes first, and proposes the one slicer change most likely to fix the print. No slicer preset is written until you approve the exact change.
 
 [עברית](README.he.md)
 
-> **Tested on a Creality K2 Plus Combo** (firmware 1.1.5.5, Creality Print 7.3). The K2 and K2 Pro run the same firmware family and should work, but have not been tested. Reports are welcome.
+> **Tested on a Creality K2 Plus Combo** (firmware 1.1.5.5, Creality Print 7.3, Windows). It has not been tested on the K2 or K2 Pro. Most checks should apply to them too; reports are welcome.
 
 | The Puck, printed (Creat3D PLA+ on the reference printer) | The model |
 |---|---|
@@ -36,14 +36,14 @@ Agent:  Wrote "Creat3D - PLA+ [k2tune 1]". Restart the slicer and select it.
 
 - It never sends G-code to the printer. The Moonraker client is read-only. The one exception is `k2tune belt`, a local page for the belt tensioners, which sends only the three belt commands, and only while the printer is idle.
 - It never edits `printer.cfg`. Config fixes come as text for you to apply.
-- It never writes a preset without your approval of the exact change.
+- The agent writes a slicer preset only after you approve the exact change, and the original preset is never modified. Its own files (your profile and experiment log) live in your data folder.
 
 ## Requirements
 
 - A Creality K2-series printer with **root access enabled** and Moonraker reachable on your network (port 7125).
 - [uv](https://docs.astral.sh/uv/) (it installs Python 3.11+ for you).
 - An MCP-capable agent: [Claude Code](https://claude.com/claude-code) or [OpenCode](https://opencode.ai) are set up out of the box.
-- Creality Print 7.x or OrcaSlicer, for the preset tools.
+- Creality Print 7.x or OrcaSlicer, for the preset tools (tested with Creality Print 7.3 on Windows).
 
 ## Install
 
@@ -86,7 +86,7 @@ No profile yet? Ask the agent "set up my printer" and it will call `setup_printe
 
 ## Calibrating your printer
 
-[`docs/calibration-guide.md`](docs/calibration-guide.md) walks through the whole order, as it was done on the reference printer:
+[`docs/calibration-guide.md`](docs/calibration-guide.md) ([Hebrew](docs/calibration-guide.he.md)) walks through the whole order, as it was done on the reference printer:
 
 | Printer (once) | Each filament |
 |---|---|
@@ -134,7 +134,7 @@ k2tune/           Python package: Moonraker client, drift check, presets, MCP se
 knowledge/        defect catalog, calibration reference, maintenance, materials
 puck/             the diagnostic Puck and two band-test models
 printer/          optional Klipper macros: START_PRINT_V2, purge-line check
-test-models/      generators for test prints (temperature tower, MVS, VFA, ZAA)
+test-models/      test prints and their generators (VFA, ZAA, overhang wall; temperature and MVS fallbacks)
 docs/             calibration guide, reference printer, design decisions, research
 tests/            unit tests: uv run python -m unittest discover tests
 ```
