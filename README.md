@@ -25,6 +25,8 @@ Agent:  Wrote "Creat3D - PLA+ [k2tune 1]". Restart the slicer and select it.
         Logged as round 12.
 ```
 
+k2tune is two things your agent loads from this folder: an **MCP server** (`k2tune-mcp`, 13 tools that read the printer, the slicer presets and your log, and write new preset versions) and a **skill** (`.claude/skills/k2tune`, the step-by-step workflow of one tuning round). It also has a command-line tool, `k2tune`, for use without an agent.
+
 - **Reads the printer** over Moonraker: live temperatures, pressure advance, flow factor, quiet mode, CFS humidity and spools, maintenance counters, print history, and the slicer settings each printed G-code used.
 - **Checks config drift.** Firmware updates quietly undo upgrade edits (a DXC2's retract length, a graphite bed's thermistor). `k2tune drift` compares the live config with what your upgrades need and says which line to restore.
 - **Diagnoses maintenance first.** A knowledge base maps each defect to maintenance checks before slicer settings ([`knowledge/`](knowledge/)).
